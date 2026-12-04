@@ -14,6 +14,10 @@ inputs:
     description: "When 'true', the image is not pushed to ECR, but PR comments and other steps still run."
     required: false
     default: "false"
+  commentingEnabled:
+    description: "when 'false,' suppress the comments being posted to PR to reduce PR clutter"
+    required: false
+    default: "true"
 outputs:
   imageDigest:
     description: "The immutable digest of the pushed image."
@@ -158,6 +162,7 @@ runs:
         echo "imageUri=${IMAGE_URI}" >> $GITHUB_OUTPUT
 
     - name: Comment on PR
+      if: ${{ inputs.commentingEnabled == 'true' }}
       uses: actions/github-script@v9
       continue-on-error: true
       env:
