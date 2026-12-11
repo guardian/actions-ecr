@@ -1,5 +1,11 @@
 # actions-ecr
 
+## 2.1.0
+
+### Minor Changes
+
+- 76626e5: Adding flag to suppress pr comments to reduce comment spam
+
 ## 2.0.0
 
 ### Major Changes
