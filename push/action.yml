@@ -88,7 +88,7 @@ runs:
         echo "sourceImage=${SOURCE_IMAGE}" >> $GITHUB_OUTPUT
 
     - name: Configure AWS credentials
-      uses: aws-actions/configure-aws-credentials@v6.3.0
+      uses: aws-actions/configure-aws-credentials@v6.3.3
       with:
         role-to-assume: ${{ inputs.roleArn }}
         aws-region: eu-west-1
